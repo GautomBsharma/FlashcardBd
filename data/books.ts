@@ -1,7 +1,8 @@
+import { vocabBook } from '@/data/vocab';
 export type BookSlug = 'brain-gym-1' | 'brain-gym-2' | 'brain-boost' | 'complete-package';
 
 export interface Book {
-  id: BookSlug;
+  id: string;
   title: string;          // কভারে যে নাম আছে
   bn: string;             // বাংলা নাম
   tagline: string;
@@ -20,9 +21,10 @@ export interface Book {
   tint: string;           // হালকা ব্যাকগ্রাউন্ড, যাতে গাঢ় কভার আলাদা করে চোখে পড়ে
   highlight?: { title: string; text: string; countries?: string[] };
   stats?: { big: string; label: string; sub: string }[];  // ছোট কার্ডের মতো হাইলাইট বক্স
+  hintLabel?: string;     // তিনটি ছবির ওপরের লেখা, না দিলে "বইয়ের ভেতরে যা আছে"
   marks?: string[];       // ফিচারের যে অংশ হাইলাইট হবে
   features: string[];
-  includes?: BookSlug[];
+  includes?: string[];
 }
 
 /** যে দেশগুলোর শিক্ষাপদ্ধতির কথা হোমপেজ ও Part 1-এ লেখা হয়, এক জায়গায় বদলালেই সব জায়গায় বদলাবে */
@@ -38,7 +40,7 @@ export const books: Book[] = [
     cover: '/covers/brain-gym-1.png',
     // ভেতরের ৩টি পাতার ছবি: public/previews/ ফোল্ডারে এই নামেই ফাইল রাখুন
     previews: ['/previews/brain-gym-1-1.png', '/previews/brain-gym-1-2.png', '/previews/brain-gym-1-3.png'],
-    sample: '/samples/brain-gym-1.pdf',
+    // নমুনা পিডিএফ পেলে এই লাইন চালু করুন: sample: '/samples/brain-gym-1.pdf',
     tint: '#E9EFFA',
     bg: '#12253F',
     ink: '#FFFFFF',
@@ -51,7 +53,7 @@ export const books: Book[] = [
       countries: MATH_COUNTRIES,
     },
     stats: [
-      { big: '১,০০০+', label: 'অঙ্কের সমস্যা', sub: 'প্র্যাকটিস ম্যাথ' },
+      { big: '১,৫০০+', label: 'অঙ্কের সমস্যা', sub: 'প্র্যাকটিস ম্যাথ' },
       { big: 'CPA', label: 'পদ্ধতিতে সমাধান', sub: 'বাস্তব বস্তু, ছবি, সংখ্যা' },
       { big: '৬০+', label: 'অ্যাক্টিভিটি', sub: 'বারবার ব্যবহার করার মতো' },
     ],
@@ -66,7 +68,7 @@ export const books: Book[] = [
     cover: '/covers/brain-gym-2.png',
     // ভেতরের ৩টি পাতার ছবি: public/previews/ ফোল্ডারে এই নামেই ফাইল রাখুন
     previews: ['/previews/brain-gym-2-1.png', '/previews/brain-gym-2-2.png', '/previews/brain-gym-2-3.png'],
-     sample: '/samples/brain-gym-2.pdf',
+    // নমুনা পিডিএফ পেলে এই লাইন চালু করুন: sample: '/samples/brain-gym-2.pdf',
     tint: '#E4F2F0',
     bg: '#0F3A3D',
     ink: '#FFFFFF',
@@ -129,8 +131,8 @@ export const completePackage: Orderable = {
   includes: singles.map((b) => b.id),
 };
 
-/** অর্ডার করা যায় শুধু তিনটি বই একসাথে */
-export const orderables: Orderable[] = [completePackage];
+/** অর্ডার করা যায়: তিনটি বই একসাথে (প্যাকেজ) এবং গল্পে গল্পে ভোকাবুলারি বইটি */
+export const orderables: Orderable[] = [completePackage, vocabBook];
 
 export const getBook = (id: string) => [...books, completePackage].find((b) => b.id === id);
 export const getOrderable = (id: string) => orderables.find((b) => b.id === id);

@@ -96,6 +96,22 @@ export default function Home() {
           ))}
         </div>
 
+        {/* ভোকাবুলারি শিখি */}
+        <section className="relative overflow-hidden bg-[#1f3a5f]">
+          <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 px-4 py-14 text-center sm:px-6">
+            <p className="font-brand text-lg italic text-[#f5b335]">Concept Gain</p>
+            <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
+              ভোকাবুলারি শিখি, <mark className="rounded bg-[#f5b335] px-2 py-0.5 text-[#12253f]">গল্পে গল্পে</mark>
+            </h2>
+            <p className="max-w-xl text-white/80">
+              Barron&apos;s, Word Smart, Master Vocabulary, ইডিয়ম ও ফ্রেজ আর One Word Substitution, সব একটি বইয়ে। মোট ২৮০০ ভোকাবুলারি আর ৭০০ ইডিয়ম ও ফ্রেজ, গল্পের ভেতরে।
+            </p>
+            <Link href="/vocabulary" className="rounded-xl bg-[#f5b335] px-7 py-3.5 text-base font-semibold text-[#12253f] hover:bg-[#ffc556]">
+              বইটি দেখুন
+            </Link>
+          </div>
+        </section>
+
         {/* প্যাকেজ */}
         <section className="bg-[#f6f7fb] text-[#0d1220]">
           <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20">

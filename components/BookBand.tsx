@@ -57,7 +57,10 @@ export function PriceTag({ book }: { book: Orderable }) {
     <p className="flex items-baseline gap-2">
       <span className="font-round text-4xl font-semibold" style={{ color: book.bg }}>{formatBDT(book.price)}</span>
       {book.originalPrice && book.originalPrice > book.price && (
-        <span className="text-sm text-slate-500 line-through">{formatBDT(book.originalPrice)}</span>
+        <>
+          <span className="text-sm text-slate-500 line-through">{formatBDT(book.originalPrice)}</span>
+          <span className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: book.accent, color: book.bg }}>অফার প্রাইস</span>
+        </>
       )}
     </p>
   );
@@ -73,7 +76,7 @@ export function HintStrip({ book }: { book: Book }) {
   const pages = [0, 1, 2].map((i) => book.previews?.[i]);
   return (
     <div>
-      <p className="mb-3 text-sm font-bold uppercase tracking-wide opacity-70">বইয়ের ভেতরে যা আছে</p>
+      <p className="mb-3 text-sm font-bold uppercase tracking-wide opacity-70">{book.hintLabel ?? 'বইয়ের ভেতরে যা আছে'}</p>
       <div className="mx-auto grid max-w-sm grid-cols-1 gap-5 sm:max-w-none sm:grid-cols-3 sm:gap-6">
         {pages.map((src, i) => (
           <figure key={i} className="m-0">
@@ -147,6 +150,14 @@ export function BookBand({ book, index }: { book: Book; flip?: boolean; index: n
         <HintStrip book={book} />
         <div className="flex justify-center"><SampleButton book={book} /></div>
         <BookDetails book={book} />
+        {book.price != null && (
+          <div className="flex flex-col items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:flex-row sm:items-center sm:justify-between">
+            <PriceTag book={book as Orderable} />
+            <Link href={`/order?product=${book.id}`} className="rounded-xl px-7 py-3.5 text-base font-semibold text-white transition hover:opacity-90 active:scale-[0.98]" style={{ background: book.bg }}>
+              অর্ডার করুন
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
